@@ -1,0 +1,16 @@
+services:
+  morventic:
+    build: .
+    restart: unless-stopped
+    env_file:
+      - ./backend/.env
+    environment:
+      NODE_ENV: production
+      PORT: 4000
+      DATA_DIR: /data
+    ports:
+      - "127.0.0.1:4000:4000"
+    volumes:
+      - morventic_data:/data
+volumes:
+  morventic_data:
